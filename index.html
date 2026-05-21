@@ -1,0 +1,2420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="La Berenjena: Tesoro Púrpura de la Gastronomía Mundial - Feria Gastronómica Nutricional 2026">
+    <meta name="keywords" content="berenjena, gastronomía, recetas, cultivo, nutrición, feria gastronómica">
+    <title>La Berenjena: Tesoro Púrpura de la Gastronomía Mundial</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js for graphics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* ============================================
+           VARIABLES Y RESET
+           ======================================== */
+        :root {
+            --primary: #4B0082;
+            --primary-dark: #2d0052;
+            --secondary: #E6E6FA;
+            --accent: #228B22;
+            --accent-light: #32CD32;
+            --gold: #FFD700;
+            --text-dark: #2c3e50;
+            --text-light: #666;
+            --white: #ffffff;
+            --gradient-purple: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-eggplant: linear-gradient(135deg, #4B0082 0%, #8B008B 50%, #FF69B4 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .script-font {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* ============================================
+           NAVEGACIÓN
+           ======================================== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(75, 0, 130, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ============================================
+           SECCIÓN HERO
+           ======================================== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://www.innovagri.es/wp-content/uploads/2023/05/abrir-fileminimizer-720x320@2x.jpg') center/cover no-repeat;
+            background-attachment: scroll;
+        }
+
+        .hero-video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(75, 0, 130, 0.3);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--white);
+            max-width: 900px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--primary-dark);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            animation: pulse 2s infinite;
+            max-width: 90%;
+            text-align: center;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-subtitle {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            min-height: 3rem;
+            font-style: italic;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .rotating-text {
+            display: inline-block;
+            transition: opacity 0.5s ease;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-eggplant);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(75, 0, 130, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(75, 0, 130, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .countdown {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 3rem;
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .countdown-item {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            min-width: 100px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .countdown-value {
+            font-size: 3rem;
+            font-weight: 700;
+            display: block;
+            color: var(--gold);
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ============================================
+           SECCIONES GENERALES
+           ======================================== */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-eggplant);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 2rem auto 0;
+        }
+
+        /* ============================================
+           TARJETAS RETRÁCTILES (ACCORDION)
+           ======================================== */
+        .accordion-container {
+            display: grid;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .accordion-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .accordion-card:hover {
+            box-shadow: 0 10px 40px rgba(75, 0, 130, 0.15);
+        }
+
+        .accordion-header {
+            padding: 1.5rem 2rem;
+            background: var(--gradient-purple);
+            color: var(--white);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-header:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .accordion-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .accordion-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-card.expanded .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.3s ease;
+        }
+
+        .accordion-card.expanded .accordion-content {
+            max-height: 2000px;
+            padding: 2rem;
+        }
+
+        .accordion-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .accordion-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .meta-item i {
+            color: var(--primary);
+        }
+
+        .badge-recipe {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--primary);
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        /* ============================================
+           SECCIÓN QUÉ ES LA BERENJENA
+           ======================================== */
+        .about-eggplant {
+            background: var(--secondary);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .info-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary);
+            margin-left: 2rem;
+            position: relative;
+            background: var(--white);
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -12px;
+            top: 1.5rem;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 4px solid var(--secondary);
+        }
+
+        .timeline-date {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .nutrition-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .nutrition-table th,
+        .nutrition-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--secondary);
+        }
+
+        .nutrition-table th {
+            background: var(--primary);
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .nutrition-table tr:hover {
+            background: var(--secondary);
+        }
+
+        /* ============================================
+           SECCIÓN CULTIVO
+           ======================================== */
+        .cultivation {
+            background: linear-gradient(to bottom, var(--white), var(--secondary));
+        }
+
+        .cultivation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .cultivation-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--accent);
+        }
+
+        .cultivation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .cultivation-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-eggplant);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--white);
+            font-size: 2rem;
+        }
+
+        /* ============================================
+           SECCIÓN VARIEDADES
+           ======================================== */
+        .varieties {
+            background: var(--white);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 0.8rem 1.5rem;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .chart-container {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin: 3rem 0;
+            height: 400px;
+        }
+
+        /* ============================================
+           SECCIÓN RECETAS
+           ======================================== */
+        .recipes {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .paulina-credit {
+            background: var(--gradient-eggplant);
+            color: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .paulina-credit h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-stats {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.2);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        /* ============================================
+           SECCIÓN SOSTENIBILIDAD
+           ======================================== */
+        .sustainability {
+            background: linear-gradient(to bottom, #e8f5e9, var(--white));
+        }
+
+        .eco-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .eco-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--accent);
+        }
+
+        .eco-card h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* ============================================
+           SECCIÓN SALUD
+           ======================================== */
+        .health {
+            background: var(--white);
+        }
+
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--secondary);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-item:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateX(10px);
+        }
+
+        .benefit-item i {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .benefit-item:hover i {
+            color: var(--gold);
+        }
+
+        .myth-reality {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .myth-box, .reality-box {
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .myth-box {
+            background: #ffebee;
+            border: 2px solid #ef5350;
+        }
+
+        .reality-box {
+            background: #e8f5e9;
+            border: 2px solid #66bb6a;
+        }
+
+        .myth-box h4 {
+            color: #c62828;
+            margin-bottom: 1rem;
+        }
+
+        .reality-box h4 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+        }
+
+        /* ============================================
+           SECCIÓN ECONOMÍA
+           ======================================== */
+        .economy {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+        }
+
+        .economy .section-title {
+            color: var(--white);
+        }
+
+        .economy .section-subtitle {
+            color: rgba(255,255,255,0.9);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-card .number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            display: block;
+        }
+
+        /* ============================================
+           SECCIÓN CURIOSIDADES
+           ======================================== */
+        .curiosities {
+            background: var(--secondary);
+        }
+
+        .fun-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .fact-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fact-card::before {
+            content: '?';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 8rem;
+            color: var(--secondary);
+            opacity: 0.5;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .fact-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================
+           FOOTER
+           ======================================== */
+        footer {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+
+        /* ============================================
+           ANIMACIONES
+           ======================================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ======================================== */
+        @media (max-width: 768px) {
+            .badge {
+                font-size: 0.85rem;
+                padding: 0.4rem 1rem;
+            }
+
+            .hero-content {
+                padding: 1rem 0.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+                line-height: 1.2;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.75rem;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .countdown {
+                flex-wrap: wrap;
+                gap: 0.75rem;
+                justify-content: center;
+            }
+
+            .countdown-item {
+                min-width: 70px;
+                padding: 0.75rem;
+                flex: 1 1 calc(50% - 0.5rem);
+                max-width: 100px;
+            }
+
+            .countdown-value {
+                font-size: 1.75rem;
+            }
+
+            .countdown-label {
+                font-size: 0.7rem;
+            }
+        }
+
+        /* ============================================
+           UTILIDADES
+           ======================================== */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-2 {
+            margin-top: 2rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         NAVEGACIÓN
+         ======================================== -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">🍆 La Berenjena</a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#que-es">¿Qué es?</a></li>
+                <li><a href="#cultivo">Cultivo</a></li>
+                <li><a href="#variedades">Variedades</a></li>
+                <li><a href="#recetas">Recetas</a></li>
+                <li><a href="#sostenibilidad">Sostenibilidad</a></li>
+                <li><a href="#salud">Salud</a></li>
+                <li><a href="#curiosidades">Curiosidades</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         SECCIÓN HERO
+         ======================================== -->
+    <section class="hero" id="inicio">
+        <div class="hero-video-overlay"></div>
+        <div class="hero-content">
+            <span class="badge">✨ Un Tesoro de Sabores Oculto</span>
+            <h1 class="hero-title">Descubre el Universo de la Berenjena</h1>
+            <div class="hero-subtitle">
+                <span class="rotating-text" id="rotatingText">De la tierra a tu mesa</span>
+            </div>
+            
+            <div class="hero-buttons">
+                <a href="#que-es" class="btn btn-primary">Explorar Ahora</a>
+                <a href="#recetas" class="btn btn-secondary">Ver Recetas</a>
+                <a href="#contacto" class="btn btn-primary">Agenda tu Visita</a>
+            </div>
+
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <span class="countdown-value" id="days">00</span>
+                    <span class="countdown-label">Días</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="hours">00</span>
+                    <span class="countdown-label">Horas</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="minutes">00</span>
+                    <span class="countdown-label">Minutos</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-value" id="seconds">00</span>
+                    <span class="countdown-label">Segundos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN QUÉ ES LA BERENJENA
+         ======================================== -->
+    <section class="about-eggplant" id="que-es">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">¿Qué es la Berenjena?</h2>
+                <p class="section-subtitle">Conoce todos los secretos de este fascinante vegetal que ha conquistado el mundo</p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card fade-in">
+                    <div class="info-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Definición Botánica</h3>
+                    <p><strong>Solanum melongena</strong>, perteneciente a la familia <em>Solanaceae</em> y género <em>Solanum</em>. Es una planta herbácea anual cultivada por sus frutos comestibles.</p>
+                </div>
+
+                <div class="info-card fade-in">
+                    <div class="info-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Origen Histórico</h3>
+                    <p>Domesticada en India hace más de 4000 años, se expandió a China (siglo V a.C.), llegó al mundo árabe (siglo IX) y posteriormente a Europa y América.</p>
+                </div>
+
+                <div class="info-card fade-in">
+                    <div class="info-icon"><i class="fas fa-palette"></i></div>
+                    <h3>Variedad de Formas</h3>
+                    <p>Desde alargadas hasta redondas, en colores púrpura, blanco, verde y rayadas. Tamaños desde 50g hasta más de 2kg.</p>
+                </div>
+            </div>
+
+            <div class="fade-in">
+                <h3 class="text-center mb-2" style="color: var(--primary); font-size: 2rem;">Línea de Tiempo Histórica</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">4000 años atrás</div>
+                        <h4>Domesticación en India</h4>
+                        <p>Primeros cultivos documentados en el subcontinente indio.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Siglo V a.C.</div>
+                        <h4>Expansión a China</h4>
+                        <p>Introducción y adaptación en la cocina china tradicional.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Siglo IX</div>
+                        <h4>Llegada al Mundo Árabe</h4>
+                        <p>Los árabes la introducen en el Mediterráneo y la Península Ibérica.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Siglos XII-XV</div>
+                        <h4>Europa Medieval</h4>
+                        <p>Conocida como "manzana de la locura", inicialmente rechazada.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">Siglo XVI</div>
+                        <h4>Viaje a América</h4>
+                        <p>Los colonizadores españoles la llevan al Nuevo Mundo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fade-in">
+                <h3 class="text-center mb-2" style="color: var(--primary); font-size: 2rem;">Perfil Nutricional (por 100g)</h3>
+                <table class="nutrition-table">
+                    <thead>
+                        <tr>
+                            <th>Nutriente</th>
+                            <th>Cantidad</th>
+                            <th>% Valor Diario</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Calorías</strong></td>
+                            <td>25 kcal</td>
+                            <td>1%</td>
+                        </tr>
+                        <tr>
+                            <td>Carbohidratos</td>
+                            <td>5.9 g</td>
+                            <td>2%</td>
+                        </tr>
+                        <tr>
+                            <td>Fibra</td>
+                            <td>3 g</td>
+                            <td>12%</td>
+                        </tr>
+                        <tr>
+                            <td>Potasio</td>
+                            <td>229 mg</td>
+                            <td>5%</td>
+                        </tr>
+                        <tr>
+                            <td>Vitamina K</td>
+                            <td>3.5 mcg</td>
+                            <td>4%</td>
+                        </tr>
+                        <tr>
+                            <td>Antioxidantes (Nasunina)</td>
+                            <td>Alto</td>
+                            <td>-</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="info-grid mt-2">
+                <div class="info-card fade-in">
+                    <h3><i class="fas fa-heart" style="color: var(--accent);"></i> Beneficios Científicos</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Salud cardiovascular</li>
+                        <li><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Control de glucosa</li>
+                        <li><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Función cognitiva</li>
+                        <li><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Digestión y peso</li>
+                    </ul>
+                </div>
+                <div class="info-card fade-in">
+                    <h3><i class="fas fa-exclamation-triangle" style="color: #ff6b6b;"></i> Contraindicaciones</h3>
+                    <ul style="list-style: none; padding: 0;">
+                        <li><i class="fas fa-times" style="color: #ff6b6b; margin-right: 0.5rem;"></i> Solanina (en berenjenas verdes)</li>
+                        <li><i class="fas fa-times" style="color: #ff6b6b; margin-right: 0.5rem;"></i> Oxalatos (cálculos renales)</li>
+                        <li><i class="fas fa-times" style="color: #ff6b6b; margin-right: 0.5rem;"></i> Alergias (casos documentados)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN CULTIVO SOSTENIBLE
+         ======================================== -->
+    <section class="cultivation" id="cultivo">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Cultivo Sostenible</h2>
+                <p class="section-subtitle">Guía completa para cultivar berenjenas de manera responsable y productiva</p>
+            </div>
+
+            <div class="cultivation-grid">
+                <div class="cultivation-card fade-in">
+                    <div class="cultivation-icon"><i class="fas fa-thermometer-half"></i></div>
+                    <h3>Clima Óptimo</h3>
+                    <p><strong>Temperatura:</strong> 22-28°C diurna, 18-22°C nocturna</p>
+                    <p><strong>Humedad:</strong> 60-70%</p>
+                    <p><strong>Sensibilidad:</strong> Heladas < 10°C</p>
+                </div>
+
+                <div class="cultivation-card fade-in">
+                    <div class="cultivation-icon"><i class="fas fa-tint"></i></div>
+                    <h3>Manejo del Agua</h3>
+                    <p><strong>Necesidades:</strong> 500-700mm/ciclo</p>
+                    <p><strong>Riego:</strong> Cada 2-3 días (verano)</p>
+                    <p><strong>Sistema:</strong> Goteo recomendado</p>
+                </div>
+
+                <div class="cultivation-card fade-in">
+                    <div class="cultivation-icon"><i class="fas fa-sun"></i></div>
+                    <h3>Luz y Exposición</h3>
+                    <p><strong>Mínimo:</strong> 6-8 horas de sol directo</p>
+                    <p><strong>Orientación:</strong> Norte-sur de hileras</p>
+                </div>
+
+                <div class="cultivation-card fade-in">
+                    <div class="cultivation-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <h3>Calendario</h3>
+                    <p><strong>Siembra:</strong> 8-10 semanas antes</p>
+                    <p><strong>Cosecha:</strong> 90-120 días</p>
+                    <p><strong>Duración:</strong> 3-5 meses productivos</p>
+                </div>
+
+                <div class="cultivation-card fade-in">
+                    <div class="cultivation-icon"><i class="fas fa-seedling"></i></div>
+                    <h3>Suelo</h3>
+                    <p><strong>Tipo:</strong> Francos, bien drenados</p>
+                    <p><strong>pH:</strong> 5.5-6.8</p>
+                    <p><strong>Materia orgánica:</strong> 3-5%</p>
+                </div>
+
+                <div class="cultivation-card fade-in">
+                    <div class="cultivation-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Plagas</h3>
+                    <p><strong>Principales:</strong> Escarabajo, pulgón, ácaros</p>
+                    <p><strong>Control:</strong> Biológico y cultural</p>
+                </div>
+            </div>
+
+            <div class="info-card fade-in mt-2">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-chart-line"></i> Rendimiento Esperado</h3>
+                <p><strong>Densidad:</strong> 10,000-15,000 plantas/hectárea</p>
+                <p><strong>Rendimiento:</strong> 30-60 toneladas/hectárea</p>
+                <p><strong>Punto óptimo de cosecha:</strong> Fruto brillante, firme, semillas blancas</p>
+                <p><strong>Frecuencia:</strong> Cada 3-5 días</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN VARIEDADES DEL MUNDO
+         ======================================== -->
+    <section class="varieties" id="variedades">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Variedades del Mundo</h2>
+                <p class="section-subtitle">Explora la increíble diversidad de berenjenas alrededor del globo</p>
+            </div>
+
+            <div class="filter-buttons fade-in">
+                <button class="filter-btn active" data-filter="all">Todas</button>
+                <button class="filter-btn" data-filter="europe">Europeas</button>
+                <button class="filter-btn" data-filter="asia">Asiáticas</button>
+                <button class="filter-btn" data-filter="africa">Africanas</button>
+                <button class="filter-btn" data-filter="special">Especiales</button>
+            </div>
+
+            <div class="accordion-container" id="varietiesContainer">
+                <!-- Europa -->
+                <div class="accordion-card variedad-card" data-category="europe">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            <i class="fas fa-eggplant"></i>
+                            <span>Black Beauty (Belleza Negra)</span>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <img src="https://m.media-amazon.com/images/I/51PMMI9miVL.jpg" alt="Black Beauty" class="accordion-image">
+                        <div class="accordion-meta">
+                            <span class="meta-item"><i class="fas fa-shape"></i> Ovalada</span>
+                            <span class="meta-item"><i class="fas fa-palette"></i> Púrpura oscuro</span>
+                            <span class="meta-item"><i class="fas fa-weight"></i> 500g-1kg</span>
+                        </div>
+                        <p><strong>Descripción:</strong> La variedad clásica por excelencia. Forma ovalada perfecta, piel brillante de color púrpura oscuro casi negro. Carne cremosa y suave.</p>
+                        <p><strong>Mejor uso:</strong> Parrilla, horno, parmigiana</p>
+                        <p><strong>Tiempo de cocción:</strong> 25-30 minutos</p>
+                        <p><strong>Disponibilidad:</strong> Todo el año</p>
+                    </div>
+                </div>
+
+                <div class="accordion-card variedad-card" data-category="europe">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            <i class="fas fa-eggplant"></i>
+                            <span>Rosa Bianca</span>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <img src="https://m.media-amazon.com/images/I/819ezz8BEmL._AC_UF894,1000_QL80_.jpg" alt="Rosa Bianca" class="accordion-image">
+                        <div class="accordion-meta">
+                            <span class="meta-item"><i class="fas fa-shape"></i> Redonda</span>
+                            <span class="meta-item"><i class="fas fa-palette"></i> Lavanda con vetas</span>
+                            <span class="meta-item"><i class="fas fa-weight"></i> 300-500g</span>
+                        </div>
+                        <p><strong>Descripción:</strong> Variedad italiana tradicional. Forma redondeada, color lavanda con vetas blancas. Sabor dulce y delicado, casi sin amargor.</p>
+                        <p><strong>Mejor uso:</strong> Rellena, caponata siciliana</p>
+                        <p><strong>Tiempo de cocción:</strong> 20-25 minutos</p>
+                        <p><strong>Disponibilidad:</strong> Verano-otoño</p>
+                    </div>
+                </div>
+
+                <div class="accordion-card variedad-card" data-category="europe">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            <i class="fas fa-eggplant"></i>
+                            <span>Listada de Gandía</span>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <img src="https://images-na.ssl-images-amazon.com/images/I/91-J1t2nENL._AC_UL495_SR435,495_.jpg" alt="Listada de Gandía" class="accordion-image">
+                        <div class="accordion-meta">
+                            <span class="meta-item"><i class="fas fa-shape"></i> Alargada</span>
+                            <span class="meta-item"><i class="fas fa-palette"></i> Rayada púrpura-blanco</span>
+                            <span class="meta-item"><i class="fas fa-weight"></i> 400-600g</span>
+                        </div>
+                        <p><strong>Descripción:</strong> Variedad española valenciana. Características rayas verticales púrpuras y blancas. Sabor intenso y textura firme.</p>
+                        <p><strong>Mejor uso:</strong> A la sal, escalivada</p>
+                        <p><strong>Tiempo de cocción:</strong> 30-35 minutos</p>
+                        <p><strong>Disponibilidad:</strong> Verano</p>
+                    </div>
+                </div>
+
+                <!-- Asia -->
+                <div class="accordion-card variedad-card" data-category="asia">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            <i class="fas fa-eggplant"></i>
+                            <span>Ichiban (Japonesa)</span>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <img src="https://http2.mlstatic.com/D_NQ_NP_663771-MCO94077305731_102025-O.webp" alt="Ichiban" class="accordion-image">
+                        <div class="accordion-meta">
+                            <span class="meta-item"><i class="fas fa-shape"></i> Larga y delgada</span>
+                            <span class="meta-item"><i class="fas fa-palette"></i> Púrpura brillante</span>
+                            <span class="meta-item"><i class="fas fa-ruler"></i> 20-25cm</span>
+                        </div>
+                        <p><strong>Descripción:</strong> Variedad japonesa de piel fina y brillante. Carne muy tierna y dulce, casi sin semillas. Cocción rápida.</p>
+                        <p><strong>Mejor uso:</strong> Salteado, tempura, miso</p>
+                        <p><strong>Tiempo de cocción:</strong> 10-15 minutos</p>
+                        <p><strong>Disponibilidad:</strong> Todo el año</p>
+                    </div>
+                </div>
+
+                <div class="accordion-card variedad-card" data-category="asia">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            <i class="fas fa-eggplant"></i>
+                            <span>Thai Green</span>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <img src="https://img.freepik.com/fotos-premium/berenjena-comida-callejera_41338-1116.jpg" alt="Thai Green" class="accordion-image">
+                        <div class="accordion-meta">
+                            <span class="meta-item"><i class="fas fa-shape"></i> Redonda pequeña</span>
+                            <span class="meta-item"><i class="fas fa-palette"></i> Verde claro</span>
+                            <span class="meta-item"><i class="fas fa-weight"></i> 50-100g</span>
+                        </div>
+                        <p><strong>Descripción:</strong> Berenjena tailandesa tradicional. Tamaño pequeño, color verde. Sabor ligeramente amargo, textura crujiente.</p>
+                        <p><strong>Mejor uso:</strong> Curries, salteados asiáticos</p>
+                        <p><strong>Tiempo de cocción:</strong> 8-12 minutos</p>
+                        <p><strong>Disponibilidad:</strong> Todo el año</p>
+                    </div>
+                </div>
+
+                <!-- África -->
+                <div class="accordion-card variedad-card" data-category="africa">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            <i class="fas fa-eggplant"></i>
+                            <span>Solanum aethiopicum</span>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <img src="https://hierbajos.com/wp-content/uploads/2025/09/jacato1.jpg" alt="Solanum aethiopicum" class="accordion-image">
+                        <div class="accordion-meta">
+                            <span class="meta-item"><i class="fas fa-shape"></i> Pequeña</span>
+                            <span class="meta-item"><i class="fas fa-palette"></i> Roja/naranja</span>
+                            <span class="meta-item"><i class="fas fa-weight"></i> 30-80g</span>
+                        </div>
+                        <p><strong>Descripción:</strong> Berenjena etíope o amarga. Color naranja-rojizo intenso. Sabor amargo característico, muy apreciada en África.</p>
+                        <p><strong>Mejor uso:</strong> Guisos africanos, cruda en ensaladas</p>
+                        <p><strong>Tiempo de cocción:</strong> 15-20 minutos</p>
+                        <p><strong>Disponibilidad:</strong> Temporada de lluvias</p>
+                    </div>
+                </div>
+
+                <!-- Especiales -->
+                <div class="accordion-card variedad-card" data-category="special">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            <i class="fas fa-eggplant"></i>
+                            <span>Baby Eggplant</span>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <img src="https://www.shutterstock.com/image-photo/baby-eggplant-market-260nw-1140191246.jpg" alt="Baby Eggplant" class="accordion-image">
+                        <div class="accordion-meta">
+                            <span class="meta-item"><i class="fas fa-shape"></i> Miniatura</span>
+                            <span class="meta-item"><i class="fas fa-palette"></i> Púrpura</span>
+                            <span class="meta-item"><i class="fas fa-weight"></i> 50-100g</span>
+                        </div>
+                        <p><strong>Descripción:</strong> Berenjenas baby cosechadas temprano. Piel muy tierna, casi sin semillas. Se pueden comer enteras sin pelar.</p>
+                        <p><strong>Mejor uso:</strong> Asadas enteras, parrilla, conservas</p>
+                        <p><strong>Tiempo de cocción:</strong> 15-20 minutos</p>
+                        <p><strong>Disponibilidad:</strong> Primavera-verano</p>
+                    </div>
+                </div>
+
+                <div class="accordion-card variedad-card" data-category="special">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            <i class="fas fa-eggplant"></i>
+                            <span>White Egg (Huevo Blanco)</span>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <img src="https://static.libertyprim.com/files/offres/vend-aubergine-white-egg-ghana-2205-5333-large.jpg?1567583270" alt="White Egg" class="accordion-image">
+                        <div class="accordion-meta">
+                            <span class="meta-item"><i class="fas fa-shape"></i> Forma de huevo</span>
+                            <span class="meta-item"><i class="fas fa-palette"></i> Blanco marfil</span>
+                            <span class="meta-item"><i class="fas fa-weight"></i> 150-250g</span>
+                        </div>
+                        <p><strong>Descripción:</strong> Variedad ornamental y culinaria. Color blanco puro, forma ovalada perfecta. Sabor suave y delicado.</p>
+                        <p><strong>Mejor uso:</strong> Decoración, rellenas, horno</p>
+                        <p><strong>Tiempo de cocción:</strong> 20-25 minutos</p>
+                        <p><strong>Disponibilidad:</strong> Verano</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráfica Comparativa -->
+            <div class="chart-container fade-in">
+                <h3 class="text-center mb-2" style="color: var(--primary);">Comparativa de Variedades</h3>
+                <canvas id="varietiesChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN RECETAS PAULINA COCINA
+         ======================================== -->
+    <section class="recipes" id="recetas">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Arte Culinario</h2>
+                <p class="section-subtitle">Recetas internacionales emblemáticas con berenjena</p>
+            </div>
+
+            <div class="paulina-credit fade-in">
+                <h3>👩‍🍳 Recetas por Paulina Cocina</h3>
+                <p>Reconocida creadora de contenido culinario con millones de seguidores</p>
+                <div class="social-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">4.2M</span>
+                        <span>YouTube</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">4.5M</span>
+                        <span>Instagram</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">3M</span>
+                        <span>Facebook</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2.3M</span>
+                        <span>TikTok</span>
+                    </div>
+                </div>
+                <p class="mt-2"><a href="https://www.paulinacocina.net" target="_blank" style="color: var(--gold);">www.paulinacocina.net</a></p>
+            </div>
+
+            <div class="accordion-container" id="recipesContainer">
+                <!-- Receta 1: Parmigiana -->
+                <div class="accordion-card receta-card">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            <i class="fas fa-utensils"></i>
+                            <span>Parmigiana de Berenjenas (Italia)</span>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <img src="https://cdn.blog.paulinacocina.net/wp-content/uploads/2026/01/berenjenas-a-la-parmigiana-1768555849-1768555849.jpg" alt="Parmigiana" class="accordion-image">
+                        <div class="accordion-meta">
+                            <span class="meta-item"><i class="fas fa-signal"></i> Dificultad: Media</span>
+                            <span class="meta-item"><i class="fas fa-clock"></i> 70 min</span>
+                            <span class="meta-item"><i class="fas fa-users"></i> 4 porciones</span>
+                        </div>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0;">Ingredientes:</h4>
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li>2 berenjenas grandes</li>
+                            <li>500 ml de salsa de tomate casera</li>
+                            <li>250 g de queso mozzarella fresco</li>
+                            <li>150 g de queso parmesano rallado</li>
+                            <li>Hojas de albahaca fresca</li>
+                            <li>Aceite de oliva, sal, harina (opcional)</li>
+                        </ul>
+
+                        <h4 style="color: var(--primary); margin: 1rem 0;">Instrucciones:</h4>
+                        <ol style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li><strong>Preparar:</strong> Cortar en rodajas de 0.5 cm. Salar 30 min. Enjuagar y secar.</li>
+                            <li><strong>Cocinar:</strong> Freír en aceite caliente hasta dorar. Escurrir.</li>
+                            <li><strong>Armar:</strong> Alternar capas de berenjena, salsa, mozzarella, albahaca y parmesano.</li>
+                            <li><strong>Hornear:</strong> 180°C por 25-30 min hasta dorar.</li>
+                            <li><strong>Reposar:</strong> 10 minutos antes de servir.</li>
+                        </ol>
+
+                        <div style="background: var(--secondary); padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                            <strong><i class="fas fa-lightbulb" style="color: var(--gold);"></i> Tips de Paulina:</strong>
+                            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                <li>No saltear el paso de salar para quitar amargor</li>
+                                <li>Usar mozzarella fresca que drene bien</li>
+                                <li>Dejar reposar antes de cortar</li>
+                            </ul>
+                        </div>
+
+                        <span class="badge-recipe">Receta tradicional italiana por Paulina Cocina</span>
+                    </div>
+                </div>
+
+                <!-- Receta 2: Freidora de Aire -->
+                <div class="accordion-card receta-card">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            <i class="fas fa-wind"></i>
+                            <span>Berenjenas en Freidora de Aire</span>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <img src="https://cdn.blog.paulinacocina.net/wp-content/uploads/2025/09/berenjenas-en-freidora-de-aire-1757254355.jpg" alt="Air Fryer" class="accordion-image">
+                        <div class="accordion-meta">
+                            <span class="meta-item"><i class="fas fa-signal"></i> Dificultad: Fácil</span>
+                            <span class="meta-item"><i class="fas fa-clock"></i> 45 min</span>
+                            <span class="meta-item"><i class="fas fa-users"></i> 3-4 porciones</span>
+                        </div>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0;">Ingredientes:</h4>
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li>2 berenjenas medianas</li>
+                            <li>2 cdas de aceite de oliva</li>
+                            <li>1 cdta de ajo en polvo (opcional)</li>
+                            <li>1 cdta de pimentón dulce</li>
+                            <li>Perejil fresco, sal, pimienta</li>
+                        </ul>
+
+                        <h4 style="color: var(--primary); margin: 1rem 0;">Instrucciones:</h4>
+                        <ol style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li><strong>Cortar:</strong> Rodajas de 1 cm o bastones.</li>
+                            <li><strong>Salar:</strong> 20-30 min en colador. Enjuagar y secar bien.</li>
+                            <li><strong>Aderezar:</strong> Rociar con aceite y especias.</li>
+                            <li><strong>Precalentar:</strong> Freidora a 200°C por 3 min.</li>
+                            <li><strong>Cocinar:</strong> 200°C por 15-20 min, agitando a mitad.</li>
+                        </ol>
+
+                        <div style="background: var(--secondary); padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                            <strong><i class="fas fa-lightbulb" style="color: var(--gold);"></i> Tips de Paulina:</strong>
+                            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                <li>Precalentar siempre 3-5 minutos</li>
+                                <li>No amontonar en la cesta</li>
+                                <li>Agitar a mitad de cocción</li>
+                            </ul>
+                        </div>
+
+                        <span class="badge-recipe">Receta saludable por Paulina Cocina</span>
+                    </div>
+                </div>
+
+                <!-- Receta 3: Berenjenas con Miel -->
+                <div class="accordion-card receta-card">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            <i class="fas fa-cookie-bite"></i>
+                            <span>Berenjenas con Miel (Andalucía)</span>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <img src="https://cdn.blog.paulinacocina.net/wp-content/uploads/2024/10/berenjenas-con-miel-de-cana-1729809043.jpg" alt="Berenjenas con miel" class="accordion-image">
+                        <div class="accordion-meta">
+                            <span class="meta-item"><i class="fas fa-signal"></i> Dificultad: Media</span>
+                            <span class="meta-item"><i class="fas fa-clock"></i> 1 hora</span>
+                            <span class="meta-item"><i class="fas fa-users"></i> 4 porciones</span>
+                        </div>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0;">Ingredientes:</h4>
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li>2 berenjenas medianas</li>
+                            <li>100 g de harina (mezclar con maicena)</li>
+                            <li>200 ml de miel de caña</li>
+                            <li>Aceite de oliva virgen extra</li>
+                            <li>Sal, agua con sal</li>
+                        </ul>
+
+                        <h4 style="color: var(--primary); margin: 1rem 0;">Instrucciones:</h4>
+                        <ol style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li><strong>Cortar:</strong> Rodajas finas (3mm). Remojar 30 min.</li>
+                            <li><strong>Secar:</strong> Muy bien con papel absorbente.</li>
+                            <li><strong>Rebozar:</strong> Pasar por harina. Sacudir exceso.</li>
+                            <li><strong>Freír:</strong> Aceite caliente hasta dorar.</li>
+                            <li><strong>Servir:</strong> Rociar con miel justo antes de servir.</li>
+                        </ol>
+
+                        <div style="background: var(--secondary); padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                            <strong><i class="fas fa-lightbulb" style="color: var(--gold);"></i> Tips de Paulina:</strong>
+                            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                <li>Cuanto más finas, más crujientes</li>
+                                <li>Esperar unos segundos antes de echar miel</li>
+                                <li>Aceite bien caliente pero no humeante</li>
+                            </ul>
+                        </div>
+
+                        <span class="badge-recipe">Clásico andaluz por Paulina Cocina</span>
+                    </div>
+                </div>
+
+                <!-- Receta 4: Caponata -->
+                <div class="accordion-card receta-card">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            <i class="fas fa-pepper-hot"></i>
+                            <span>Caponata Siciliana</span>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <img src="https://cdn.blog.paulinacocina.net/wp-content/uploads/2024/10/caponata-italiana-1729871920.jpg" alt="Caponata" class="accordion-image">
+                        <div class="accordion-meta">
+                            <span class="meta-item"><i class="fas fa-signal"></i> Dificultad: Media</span>
+                            <span class="meta-item"><i class="fas fa-clock"></i> 75 min</span>
+                            <span class="meta-item"><i class="fas fa-users"></i> 4-6 porciones</span>
+                        </div>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0;">Ingredientes:</h4>
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li>2 berenjenas medianas</li>
+                            <li>2 ramas de apio</li>
+                            <li>1 cebolla grande, 1 pimiento rojo, 1 verde</li>
+                            <li>3 tomates maduros</li>
+                            <li>50g aceitunas verdes, 30g alcaparras</li>
+                            <li>2 cdas vinagre, 1 cda azúcar, aceite de oliva</li>
+                        </ul>
+
+                        <h4 style="color: var(--primary); margin: 1rem 0;">Instrucciones:</h4>
+                        <ol style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li><strong>Preparar:</strong> Cortar berenjenas en cubos, salar 30 min.</li>
+                            <li><strong>Sofreír:</strong> Dorar berenjenas en aceite. Reservar.</li>
+                            <li><strong>Apio:</strong> Blanquear 3-4 min. Escurrir.</li>
+                            <li><strong>Saltear:</strong> Cebolla, pimientos y tomates por separado.</li>
+                            <li><strong>Integrar:</strong> Mezclar todo con aceitunas y alcaparras.</li>
+                            <li><strong>Sazonar:</strong> Azúcar, vinagre, sal y pimienta. Cocinar 5-7 min.</li>
+                            <li><strong>Enfriar:</strong> Mejor si se refrigera hasta el día siguiente.</li>
+                        </ol>
+
+                        <div style="background: var(--secondary); padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                            <strong><i class="fas fa-lightbulb" style="color: var(--gold);"></i> Tips de Paulina:</strong>
+                            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                <li>Cocinar ingredientes por separado</li>
+                                <li>Mejora con el tiempo, hacer con anticipación</li>
+                                <li>Equilibrar dulce y ácido</li>
+                            </ul>
+                        </div>
+
+                        <span class="badge-recipe">Clásico siciliano por Paulina Cocina</span>
+                    </div>
+                </div>
+
+                <!-- Receta 5: Rebozadas -->
+                <div class="accordion-card receta-card">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            <i class="fas fa-drumstick-bite"></i>
+                            <span>Berenjenas Rebozadas</span>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <img src="https://cdn.blog.paulinacocina.net/wp-content/uploads/2024/09/berenjena-rebozada-800x534.jpg" alt="Rebozadas" class="accordion-image">
+                        <div class="accordion-meta">
+                            <span class="meta-item"><i class="fas fa-signal"></i> Dificultad: Fácil</span>
+                            <span class="meta-item"><i class="fas fa-clock"></i> 50 min</span>
+                            <span class="meta-item"><i class="fas fa-users"></i> 4 porciones</span>
+                        </div>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0;">Ingredientes:</h4>
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li>2 berenjenas medianas</li>
+                            <li>2 huevos</li>
+                            <li>200 g de harina</li>
+                            <li>Sal, pimienta, aceite para freír</li>
+                        </ul>
+
+                        <h4 style="color: var(--primary); margin: 1rem 0;">Instrucciones:</h4>
+                        <ol style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li><strong>Cortar:</strong> Rodajas de 0.5 cm. Remojar 30 min.</li>
+                            <li><strong>Rebozado:</strong> Batir huevos con sal y pimienta.</li>
+                            <li><strong>Rebozar:</strong> Pasar por harina, luego por huevo.</li>
+                            <li><strong>Freír:</strong> Aceite 180°C, 2-3 min cada lado.</li>
+                            <li><strong>Escurrir:</strong> Papel absorbente. Servir inmediatamente.</li>
+                        </ol>
+
+                        <div style="background: var(--secondary); padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                            <strong><i class="fas fa-lightbulb" style="color: var(--gold);"></i> Tips de Paulina:</strong>
+                            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                <li>Secar muy bien antes de rebozar</li>
+                                <li>Agregar levadura en polvo a la harina</li>
+                                <li>Aceite limpio y bien caliente</li>
+                            </ul>
+                        </div>
+
+                        <span class="badge-recipe">Receta clásica por Paulina Cocina</span>
+                    </div>
+                </div>
+
+                <!-- Receta 6: Babaganoush -->
+                <div class="accordion-card receta-card">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            <i class="fas fa-mortar-pestle"></i>
+                            <span>Babaganoush (Medio Oriente)</span>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <img src="https://cdn.blog.paulinacocina.net/wp-content/uploads/2024/05/pasta-de-berenjena-arabe-paulina-cocina-recetas-800x450.jpg" alt="Babaganoush" class="accordion-image">
+                        <div class="accordion-meta">
+                            <span class="meta-item"><i class="fas fa-signal"></i> Dificultad: Fácil</span>
+                            <span class="meta-item"><i class="fas fa-clock"></i> 60 min</span>
+                            <span class="meta-item"><i class="fas fa-users"></i> 4-6 porciones</span>
+                        </div>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0;">Ingredientes:</h4>
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li>2 berenjenas grandes</li>
+                            <li>3 cdas de tahini (pasta de sésamo)</li>
+                            <li>2 dientes de ajo picados</li>
+                            <li>3 cdas jugo de limón</li>
+                            <li>2 cdas aceite de oliva</li>
+                            <li>Sal, pimienta, perejil/cilantro</li>
+                        </ul>
+
+                        <h4 style="color: var(--primary); margin: 1rem 0;">Instrucciones:</h4>
+                        <ol style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li><strong>Asar:</strong> Berenjenas enteras hasta muy blandas (40 min).</li>
+                            <li><strong>Enfriar:</strong> Pelar y escurrir líquido.</li>
+                            <li><strong>Procesar:</strong> Pulpa con tahini, ajo, limón y aceite.</li>
+                            <li><strong>Sazonar:</strong> Sal y pimienta a gusto.</li>
+                            <li><strong>Servir:</strong> Decorar con perejil y aceite.</li>
+                        </ol>
+
+                        <div style="background: var(--secondary); padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                            <strong><i class="fas fa-lightbulb" style="color: var(--gold);"></i> Tips de Paulina:</strong>
+                            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                <li>Asar hasta carbonizar para sabor ahumado</li>
+                                <li>Escurrir bien el líquido</li>
+                                <li>Ajustar ajo según preferencia</li>
+                            </ul>
+                        </div>
+
+                        <span class="badge-recipe">Receta árabe por Paulina Cocina</span>
+                    </div>
+                </div>
+
+                <!-- Receta 7: Boronia -->
+                <div class="accordion-card receta-card">
+                    <div class="accordion-header">
+                        <div class="accordion-title">
+                            <i class="fas fa-drumstick-bite"></i>
+                            <span>Boronia de Berenjena (Colombia)</span>
+                        </div>
+                        <i class="fas fa-chevron-down accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <img src="https://cdn.blog.paulinacocina.net/wp-content/uploads/2024/08/boronia-de-berenjena-800x450.jpg" alt="Boronia" class="accordion-image">
+                        <div class="accordion-meta">
+                            <span class="meta-item"><i class="fas fa-signal"></i> Dificultad: Media</span>
+                            <span class="meta-item"><i class="fas fa-clock"></i> 45 min</span>
+                            <span class="meta-item"><i class="fas fa-users"></i> 4 porciones</span>
+                        </div>
+                        
+                        <h4 style="color: var(--primary); margin: 1rem 0;">Ingredientes:</h4>
+                        <ul style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li>2 berenjenas</li>
+                            <li>2 plátanos maduros (muy maduros)</li>
+                            <li>3 tomates maduros</li>
+                            <li>150g cebolla larga</li>
+                            <li>1 cdta mantequilla</li>
+                            <li>Sal y pimienta</li>
+                        </ul>
+
+                        <h4 style="color: var(--primary); margin: 1rem 0;">Instrucciones:</h4>
+                        <ol style="margin-left: 1.5rem; margin-bottom: 1rem;">
+                            <li><strong>Cocinar:</strong> Asar o hervir berenjenas hasta tiernas.</li>
+                            <li><strong>Pelar:</strong> Hacer puré con la berenjena.</li>
+                            <li><strong>Plátanos:</strong> Cocinar y hacer puré.</li>
+                            <li><strong>Sofrito:</strong> Sofreír tomates y cebolla con mantequilla.</li>
+                            <li><strong>Mezclar:</strong> Combinar purés con sofrito.</li>
+                            <li><strong>Sazonar:</strong> Sal y pimienta a gusto.</li>
+                        </ol>
+
+                        <div style="background: var(--secondary); padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                            <strong><i class="fas fa-lightbulb" style="color: var(--gold);"></i> Tips de Paulina:</strong>
+                            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                <li>Usar plátanos muy maduros</li>
+                                <li>Acompaña carnes perfectamente</li>
+                                <li>Típico de la costa caribeña</li>
+                            </ul>
+                        </div>
+
+                        <span class="badge-recipe">Receta colombiana por Paulina Cocina</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN SOSTENIBILIDAD
+         ======================================== -->
+    <section class="sustainability" id="sostenibilidad">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Sostenibilidad y Medio Ambiente</h2>
+                <p class="section-subtitle">La berenjena como protagonista de la agricultura responsable</p>
+            </div>
+
+            <div class="eco-grid">
+                <div class="eco-card fade-in">
+                    <h3><i class="fas fa-cloud"></i> Huella de Carbono</h3>
+                    <p>Baja emisión de CO2 comparada con otras hortalizas. Aproximadamente 0.3 kg CO2/kg producido, significativamente menor que proteínas animales.</p>
+                </div>
+
+                <div class="eco-card fade-in">
+                    <h3><i class="fas fa-tint"></i> Huella Hídrica</h3>
+                    <p>500-700 litros de agua por kg producido. Menor consumo que tomates (214 L/kg) y pimientos (400 L/kg) cuando se usa riego por goteo.</p>
+                </div>
+
+                <div class="eco-card fade-in">
+                    <h3><i class="fas fa-recycle"></i> Economía Circular</h3>
+                    <p>Aprovechamiento total: piel rica en antioxidantes, semillas para aceite, hojas para compost. Zero waste en la cocina.</p>
+                </div>
+
+                <div class="eco-card fade-in">
+                    <h3><i class="fas fa-home"></i> Cultivo Urbano</h3>
+                    <p>Ideal para huertos en casa, balcones y azoteas. Requiere poco espacio (macetas de 20L) y es muy productiva.</p>
+                </div>
+
+                <div class="eco-card fade-in">
+                    <h3><i class="fas fa-truck"></i> Km 0</h3>
+                    <p>Consumo local y de temporada reduce emisiones de transporte. Busca productores locales y ferias de agricultores.</p>
+                </div>
+
+                <div class="eco-card fade-in">
+                    <h3><i class="fas fa-leaf"></i> Biodiversidad</h3>
+                    <p>Importancia de preservar variedades heirloom y tradicionales. Más de 100 variedades comerciales documentadas.</p>
+                </div>
+            </div>
+
+            <div class="info-card fade-in mt-2">
+                <h3 style="color: var(--accent); margin-bottom: 1rem;"><i class="fas fa-calculator"></i> Calculadora de Impacto</h3>
+                <p>Consumir 1 kg de berenjena local vs importada:</p>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li><strong>Local:</strong> 0.3 kg CO2</li>
+                    <li><strong>Importada (avión):</strong> 5.2 kg CO2</li>
+                    <li><strong>Ahorro:</strong> 4.9 kg CO2 (94% menos)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN SALUD
+         ======================================== -->
+    <section class="health" id="salud">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Salud y Bienestar</h2>
+                <p class="section-subtitle">Beneficios científicos respaldados por investigaciones</p>
+            </div>
+
+            <div class="benefits-list">
+                <div class="benefit-item fade-in">
+                    <i class="fas fa-heartbeat"></i>
+                    <div>
+                        <h4>Cardiovascular</h4>
+                        <p>Antocianinas reducen presión arterial y mejoran circulación</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item fade-in">
+                    <i class="fas fa-apple-alt"></i>
+                    <div>
+                        <h4>Antidiabético</h4>
+                        <p>Fibra y polifenoles ayudan a controlar glucosa en sangre</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item fade-in">
+                    <i class="fas fa-brain"></i>
+                    <div>
+                        <h4>Neuroprotector</h4>
+                        <p>Nasunina protege membranas neuronales y mejora memoria</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item fade-in">
+                    <i class="fas fa-shield-virus"></i>
+                    <div>
+                        <h4>Anticancerígeno</h4>
+                        <p>Antioxidantes combaten radicales libres y previenen daño celular</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item fade-in">
+                    <i class="fas fa-digestion"></i>
+                    <div>
+                        <h4>Digestivo</h4>
+                        <p>Alto contenido de fibra promueve microbiota saludable</p>
+                    </div>
+                </div>
+
+                <div class="benefit-item fade-in">
+                    <i class="fas fa-weight"></i>
+                    <div>
+                        <h4>Control de Peso</h4>
+                        <p>Baja densidad calórica (25 kcal/100g) y alta saciedad</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="myth-reality">
+                <div class="myth-box fade-in">
+                    <h4><i class="fas fa-times-circle"></i> Mito</h4>
+                    <p><strong>"Es tóxica cruda"</strong></p>
+                    <p>Si bien contiene solanina, las cantidades en berenjenas maduras son mínimas y seguras. Solo evitar berenjenas muy verdes.</p>
+                </div>
+                <div class="reality-box fade-in">
+                    <h4><i class="fas fa-check-circle"></i> Realidad</h4>
+                    <p><strong>"Cocida es más nutritiva"</strong></p>
+                    <p>La cocción aumenta la biodisponibilidad de antioxidantes como el ácido clorogénico.</p>
+                </div>
+            </div>
+
+            <div class="info-card fade-in">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;">Berenjena en Dietas Especiales</h3>
+                <div class="info-grid" style="margin-top: 1rem;">
+                    <div>
+                        <h4 style="color: var(--accent);">✓ Keto</h4>
+                        <p>Baja en carbohidratos netos (3g/100g). Apta con moderación.</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--accent);">✓ Paleo</h4>
+                        <p>Vegetal ancestral, completamente compatible.</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--accent);">✓ Vegan/Vegetariana</h4>
+                        <p>Excelente fuente de nutrientes y versatilidad.</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--accent);">✓ Sin Gluten</h4>
+                        <p>Naturalmente libre de gluten.</p>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--accent);">✓ Low FODMAP</h4>
+                        <p>Porciones seguras hasta 75g por comida.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN ECONOMÍA
+         ======================================== -->
+    <section class="economy" id="economia">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Economía y Mercado</h2>
+                <p class="section-subtitle">La berenjena en la economía global</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card fade-in">
+                    <span class="number">54M</span>
+                    <span>Toneladas/año producción mundial</span>
+                </div>
+                <div class="stat-card fade-in">
+                    <span class="number">#1</span>
+                    <span>China (60% producción global)</span>
+                </div>
+                <div class="stat-card fade-in">
+                    <span class="number">30-60</span>
+                    <span>Ton/ha rendimiento promedio</span>
+                </div>
+                <div class="stat-card fade-in">
+                    <span class="number">$1.5B</span>
+                    <span>Comercio internacional anual</span>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card fade-in" style="background: rgba(255,255,255,0.1); color: white;">
+                    <h3 style="color: var(--gold);"><i class="fas fa-globe-americas"></i> Principales Productores</h3>
+                    <ol style="margin-left: 1.5rem; margin-top: 1rem;">
+                        <li>China (34M toneladas)</li>
+                        <li>India (13M toneladas)</li>
+                        <li>Egipto (1.4M toneladas)</li>
+                        <li>Irán (750K toneladas)</li>
+                        <li>Turquía (800K toneladas)</li>
+                    </ol>
+                </div>
+
+                <div class="info-card fade-in" style="background: rgba(255,255,255,0.1); color: white;">
+                    <h3 style="color: var(--gold);"><i class="fas fa-chart-line"></i> Tendencias</h3>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                        <li>Crecimiento anual del 2.5%</li>
+                        <li>Aumento demanda orgánica (+15%/año)</li>
+                        <li>Expansión cultivo en África</li>
+                        <li>Valor agregado: harinas, chips</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN CURIOSIDADES
+         ======================================== -->
+    <section class="curiosities" id="curiosidades">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2 class="section-title">Curiosidades y Cultura</h2>
+                <p class="section-subtitle">Datos fascinantes sobre la berenjena</p>
+            </div>
+
+            <div class="fun-facts">
+                <div class="fact-card fade-in">
+                    <h3><i class="fas fa-apple-alt" style="color: var(--primary);"></i> ¿Fruta o Verdura?</h3>
+                    <p><strong>¡Es una baya!</strong> Botánicamente es una fruta (baya) por tener semillas, pero culinariamente se considera verdura por su sabor y uso.</p>
+                </div>
+
+                <div class="fact-card fade-in">
+                    <h3><i class="fas fa-crown" style="color: var(--primary);"></i> Manzana de la Locura</h3>
+                    <p>En la Europa medieval se creía que causaba locura si se consumía cruda. Esto se debía a la solanina en variedades silvestres.</p>
+                </div>
+
+                <div class="fact-card fade-in">
+                    <h3><i class="fas fa-trophy" style="color: var(--primary);"></i> Récord Mundial</h3>
+                    <p>La berenjena más grande registrada pesó <strong>3.8 kg</strong> (Guinness). La más larga midió 1.83 metros.</p>
+                </div>
+
+                <div class="fact-card fade-in">
+                    <h3><i class="fas fa-palette" style="color: var(--primary);"></i> Arte Renacentista</h3>
+                    <p>Aparece en pinturas del siglo XV como símbolo de fertilidad y abundancia en bodegones italianos.</p>
+                </div>
+
+                <div class="fact-card fade-in">
+                    <h3><i class="fas fa-calendar" style="color: var(--primary);"></i> Festivales</h3>
+                    <p><strong>Llíria (España):</strong> Festival de la Berenjena<br>
+                    <strong>Sicilia (Italia):</strong> Melanzana Festival<br>
+                    <strong>EE.UU.:</strong> Eggplant Festival en varios estados</p>
+                </div>
+
+                <div class="fact-card fade-in">
+                    <h3><i class="fas fa-prescription-bottle-alt" style="color: var(--primary);"></i> Medicina Tradicional</h3>
+                    <p><strong>Ayurveda:</strong> Equilibra doshas<br>
+                    <strong>Medicina China:</strong> Enfría la sangre<br>
+                    <strong>Popular:</strong> Diurético y digestivo</p>
+                </div>
+            </div>
+
+            <div class="info-card fade-in mt-2">
+                <h3 style="color: var(--primary); margin-bottom: 1rem;"><i class="fas fa-lightbulb"></i> ¿Sabías que...?</h3>
+                <ul style="margin-left: 1.5rem;">
+                    <li>Puede pesar hasta 1 kg en variedades gigantes</li>
+                    <li>Existen más de 100 variedades comerciales</li>
+                    <li>Algunas variedades se pueden comer crudas</li>
+                    <li>Su piel contiene más antioxidantes que la pulpa</li>
+                    <li>Fue prohibida en algunos monasterios medievales</li>
+                    <li>Los árabes la llamaban "al-badinjan" (de ahí su nombre)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ======================================== -->
+    <footer id="contacto">
+        <div class="footer-content">
+            <h2 style="font-family: 'Playfair Display', serif; margin-bottom: 1rem;">Feria Gastronómica Nutricional</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">"La Berenjena: Tesoro Púrpura de la Gastronomía Mundial"</p>
+            
+            <div class="countdown" style="justify-content: center; margin: 2rem 0;">
+                <div class="countdown-item" style="background: rgba(255,255,255,0.1);">
+                    <span class="countdown-value" id="footer-days">00</span>
+                    <span class="countdown-label">Días para el evento</span>
+                </div>
+            </div>
+
+            <p style="margin: 2rem 0;"><strong>Fecha:</strong> 21 de mayo de 2026</p>
+
+            <div class="footer-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#que-es">¿Qué es?</a>
+                <a href="#recetas">Recetas</a>
+                <a href="#cultivo">Cultivo</a>
+                <a href="#salud">Salud</a>
+            </div>
+
+            <div class="social-links">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+
+            <p style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2);">
+                © 2026 Feria Gastronómica La Berenjena. Todos los derechos reservados.<br>
+                <small>Recetas cortesía de <a href="https://www.paulinacocina.net" target="_blank" style="color: var(--gold);">Paulina Cocina</a></small>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT
+         ======================================== -->
+    <script>
+        // ============================================
+        // CONTADOR REGRESIVO
+        // ============================================
+        function updateCountdown() {
+            const eventDate = new Date('2026-05-21T00:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Actualizar contador principal
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+            // Actualizar contador del footer
+            const footerDays = document.getElementById('footer-days');
+            if (footerDays) {
+                footerDays.textContent = String(days).padStart(2, '0');
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ============================================
+        // TEXTO ROTATIVO
+        // ============================================
+        const texts = [
+            "De la tierra a tu mesa",
+            "1000 años de historia",
+            "Versatilidad infinita",
+            "Sabor y nutrición",
+            "Cultivo sostenible"
+        ];
+        let textIndex = 0;
+        const rotatingText = document.getElementById('rotatingText');
+
+        function rotateText() {
+            textIndex = (textIndex + 1) % texts.length;
+            rotatingText.style.opacity = '0';
+            setTimeout(() => {
+                rotatingText.textContent = texts[textIndex];
+                rotatingText.style.opacity = '1';
+            }, 500);
+        }
+
+        setInterval(rotateText, 4000);
+
+        // ============================================
+        // ACORDEÓN / TARJETAS RETRÁCTILES
+        // ============================================
+        class AccordionManager {
+            constructor(selector) {
+                this.cards = document.querySelectorAll(selector);
+                this.init();
+            }
+
+            init() {
+                this.cards.forEach(card => {
+                    const header = card.querySelector('.accordion-header');
+                    header.addEventListener('click', () => this.toggleCard(card));
+                });
+            }
+
+            toggleCard(card) {
+                const isActive = card.classList.contains('expanded');
+                
+                // Cerrar todas las tarjetas (comportamiento acordeón)
+                this.closeAll();
+                
+                if (!isActive) {
+                    card.classList.add('expanded');
+                }
+            }
+
+            closeAll() {
+                this.cards.forEach(card => {
+                    card.classList.remove('expanded');
+                });
+            }
+        }
+
+        // Inicializar acordeones
+        document.addEventListener('DOMContentLoaded', () => {
+            new AccordionManager('.variedad-card');
+            new AccordionManager('.receta-card');
+        });
+
+        // ============================================
+        // FILTROS DE VARIEDADES
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const varietyCards = document.querySelectorAll('.variedad-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remover clase active de todos los botones
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    // Agregar clase active al botón clickeado
+                    btn.classList.add('active');
+
+                    const filter = btn.getAttribute('data-filter');
+
+                    varietyCards.forEach(card => {
+                        if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'scale(1)';
+                            }, 10);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'scale(0.8)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+        });
+
+        // ============================================
+        // GRÁFICO COMPARATIVO DE VARIEDADES
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('varietiesChart');
+            if (ctx) {
+                new Chart(ctx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['Tamaño', 'Dulzura', 'Facilidad cocción', 'Popularidad', 'Antioxidantes'],
+                        datasets: [
+                            {
+                                label: 'Black Beauty',
+                                data: [8, 6, 7, 9, 8],
+                                backgroundColor: 'rgba(75, 0, 130, 0.2)',
+                                borderColor: '#4B0082',
+                                pointBackgroundColor: '#4B0082'
+                            },
+                            {
+                                label: 'Rosa Bianca',
+                                data: [6, 9, 8, 7, 7],
+                                backgroundColor: 'rgba(230, 230, 250, 0.2)',
+                                borderColor: '#E6E6FA',
+                                pointBackgroundColor: '#E6E6FA'
+                            },
+                            {
+                                label: 'Ichiban',
+                                data: [7, 8, 9, 8, 6],
+                                backgroundColor: 'rgba(34, 139, 34, 0.2)',
+                                borderColor: '#228B22',
+                                pointBackgroundColor: '#228B22'
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            r: {
+                                angleLines: {
+                                    display: true
+                                },
+                                suggestedMin: 0,
+                                suggestedMax: 10
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            }
+                        }
+                    }
+                });
+            }
+        });
+
+        // ============================================
+        // SCROLL ANIMATIONS
+        // ============================================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+
+        // ============================================
+        // NAVBAR SCROLL EFFECT
+        // ============================================
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ============================================
+        // SMOOTH SCROLL PARA LINKS
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ============================================
+        // MOBILE MENU TOGGLE
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const navLinks = document.querySelector('.nav-links');
+
+            if (mobileMenu) {
+                mobileMenu.addEventListener('click', () => {
+                    navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+                    navLinks.style.position = 'absolute';
+                    navLinks.style.top = '100%';
+                    navLinks.style.left = '0';
+                    navLinks.style.right = '0';
+                    navLinks.style.background = 'var(--primary)';
+                    navLinks.style.flexDirection = 'column';
+                    navLinks.style.padding = '2rem';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
